@@ -66,7 +66,7 @@ export const PORTFOLIO_CONFIG = {
     showreel: {
       title: 'SalmanEdits — Portfolio Showreel',
       duration: 'SHOWREEL',
-      embedUrl: 'https://www.youtube.com/embed/ztzwBmCBLtw?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/ztzwBmCBLtw?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       posterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
     },
   },
@@ -100,7 +100,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Kinetic Captions + SFX',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/n2SPrunLTnY?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/n2SPrunLTnY?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/n2SPrunLTnY/oar2.jpg',
       highlightTag: 'Motion + Sound Design',
       description:
@@ -115,7 +115,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Retention Cut',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/g6ClXRxATYM?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/g6ClXRxATYM?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/g6ClXRxATYM/oar2.jpg',
       highlightTag: 'Pattern Interrupts',
       description:
@@ -130,7 +130,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: '3D UI + Captions',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/ZPLXTLi-A3Y?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/ZPLXTLi-A3Y?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/ZPLXTLi-A3Y/oar2.jpg',
       highlightTag: 'Visual Storytelling',
       description:
@@ -145,7 +145,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Color + SFX',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/EJ_rNnwR9So?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/EJ_rNnwR9So?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/EJ_rNnwR9So/oar2.jpg',
       highlightTag: 'Audio-Visual Sync',
       description:
@@ -160,7 +160,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Fast Pacing',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/NQ0NnYB7g4o?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/NQ0NnYB7g4o?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/NQ0NnYB7g4o/oar2.jpg',
       highlightTag: 'Hook Architecture',
       description:
@@ -175,7 +175,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Motion Graphics',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/ayhgv70QVYE?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/ayhgv70QVYE?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/ayhgv70QVYE/oar2.jpg',
       highlightTag: 'Kinetic Type',
       description:
@@ -190,7 +190,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '9:16 SHORT',
       styleTag: 'Full Post-Prod',
       duration: 'SHORT',
-      embedUrl: 'https://www.youtube.com/embed/qF_O3LFnv0Y?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/qF_O3LFnv0Y?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/qF_O3LFnv0Y/oar2.jpg',
       highlightTag: 'Retention Focused',
       description:
@@ -207,7 +207,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'SaaS Motion',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/FtggVDETVIU?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/FtggVDETVIU?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/FtggVDETVIU/maxresdefault.jpg',
       highlightTag: 'SaaS UI & Motion',
       description:
@@ -222,7 +222,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'Beat Sync + VFX',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/9HySlGy4qhw?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/9HySlGy4qhw?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/9HySlGy4qhw/sddefault.jpg',
       highlightTag: 'Velocity & VFX',
       description:
@@ -237,7 +237,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'Retention Pacing',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/iGmHjeIN8SA?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/iGmHjeIN8SA?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/iGmHjeIN8SA/maxresdefault.jpg',
       highlightTag: 'Talking-Head + B-Roll',
       description:
@@ -252,7 +252,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'Story Pacing',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/SI_U25R1M48?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/SI_U25R1M48?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/SI_U25R1M48/maxresdefault.jpg',
       highlightTag: 'Visual B-Roll',
       description:
@@ -267,7 +267,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'Vlog Storytelling',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/u3shSAN21po?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/u3shSAN21po?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/u3shSAN21po/maxresdefault.jpg',
       highlightTag: 'Narrative Flow',
       description:
@@ -282,7 +282,7 @@ export const PORTFOLIO_CONFIG = {
       formatLabel: '16:9 YOUTUBE',
       styleTag: 'Cinematic Sound',
       duration: '16:9',
-      embedUrl: 'https://www.youtube.com/embed/OQpS6c2lV2U?autoplay=1&rel=0',
+      embedUrl: 'https://www.youtube.com/embed/OQpS6c2lV2U?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
       thumbnail: 'https://i.ytimg.com/vi/OQpS6c2lV2U/maxresdefault.jpg',
       highlightTag: 'Film Score + Grade',
       description:

@@ -164,7 +164,7 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               className={`relative max-h-[92vh] w-full overflow-y-auto rounded-3xl border border-white/15 bg-[#161412] shadow-2xl ${
-                isModalShort ? 'max-w-md sm:max-w-[420px]' : 'max-w-5xl'
+                isModalShort ? 'max-w-md sm:max-w-[420px]' : 'max-w-6xl'
               }`}
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4">
