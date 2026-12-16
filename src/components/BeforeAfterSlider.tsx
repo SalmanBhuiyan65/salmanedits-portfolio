@@ -37,7 +37,7 @@ export function BeforeAfterSlider() {
           }}
           onClick={(e) => updatePosition(e.clientX)}
           onTouchMove={(e) => updatePosition(e.touches[0].clientX)}
-          className="relative mx-auto mt-12 aspect-video max-w-5xl select-none overflow-hidden rounded-3xl border border-[#292522] bg-[#0C0B0A] shadow-2xl cursor-ew-resize"
+          className="relative mx-auto mt-12 aspect-video max-w-5xl touch-none select-none overflow-hidden rounded-3xl border border-[#292522] bg-[#0C0B0A] shadow-2xl cursor-ew-resize"
         >
           {/* AFTER (Final Edit - full background) */}
           <img

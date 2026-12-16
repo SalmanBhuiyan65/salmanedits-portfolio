@@ -69,7 +69,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           className="mt-5 flex flex-wrap items-center justify-center gap-2 text-base font-medium text-[#9E9890] sm:text-lg"
         >
           <span>Engineered for</span>
-          <span className="relative inline-flex h-8 min-w-[215px] items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#161412]/80 px-4 backdrop-blur-md">
+          <span className="relative inline-flex h-8 min-w-[180px] items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#161412]/80 px-4 backdrop-blur-md sm:min-w-[215px]">
             <AnimatePresence mode="wait">
               <motion.span
                 key={hero.cyclingTargets[targetIdx]}
@@ -163,7 +163,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
                 <span className="h-3 w-3 rounded-full bg-[#FFBD2E]" />
                 <span className="h-3 w-3 rounded-full bg-[#27C93F]" />
               </div>
-              <span className="font-mono text-[11px] text-[#9E9890] sm:text-xs">
+              <span className="truncate px-2 font-mono text-[11px] text-[#9E9890] sm:text-xs">
                 SalmanEdits — Showreel_2026.prproj
               </span>
               <span className="rounded-full border border-white/10 bg-[#161412] px-2.5 py-0.5 font-mono text-[10px] text-[#FF9E44]">

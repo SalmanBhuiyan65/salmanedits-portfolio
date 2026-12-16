@@ -156,29 +156,29 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onSelectVideo(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className={`relative w-full overflow-hidden rounded-3xl border border-white/15 bg-[#161412] shadow-2xl ${
-                isModalShort ? 'max-w-md' : 'max-w-3xl'
+              className={`relative max-h-[92vh] w-full overflow-y-auto rounded-3xl border border-white/15 bg-[#161412] shadow-2xl ${
+                isModalShort ? 'max-w-md sm:max-w-[420px]' : 'max-w-5xl'
               }`}
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4">
+                <div className="min-w-0">
                   <p className="font-mono text-xs text-[#FF9E44]">
                     {activeModalVideo.client} • {activeModalVideo.styleTag}
                   </p>
-                  <h3 className="font-display text-lg font-bold text-[#F5F2EB]">
+                  <h3 className="truncate font-display text-base font-bold text-[#F5F2EB] sm:text-lg">
                     {activeModalVideo.title}
                   </h3>
                 </div>
                 <button
                   onClick={() => onSelectVideo(null)}
-                  className="rounded-full border border-white/15 bg-[#0C0B0A] p-2 text-[#9E9890] hover:text-[#F5F2EB] cursor-pointer"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0C0B0A] text-[#9E9890] hover:text-[#F5F2EB] cursor-pointer"
                   aria-label="Close Video Preview"
                 >
                   <X className="h-5 w-5" />
@@ -187,7 +187,7 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
 
               <div
                 className={`w-full bg-[#0C0B0A] ${
-                  isModalShort ? 'mx-auto aspect-[9/16] max-h-[70vh]' : 'aspect-video'
+                  isModalShort ? 'mx-auto aspect-[9/16] max-h-[72vh] sm:max-h-[78vh]' : 'aspect-video'
                 }`}
               >
                 {activeModalVideo.embedUrl ? (

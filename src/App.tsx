@@ -64,7 +64,7 @@ export function App() {
 
   return (
     <GlowModeProvider>
-      <div className="relative min-h-screen bg-[#0C0B0A] text-[#F5F2EB]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#0C0B0A] text-[#F5F2EB]">
         {/* Lightweight static studio grid (zero canvas overhead) */}
         <div aria-hidden className="bg-studio-grid pointer-events-none fixed inset-0 z-0 opacity-35" />
 

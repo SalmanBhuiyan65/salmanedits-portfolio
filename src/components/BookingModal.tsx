@@ -79,7 +79,7 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 12 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-[#292522] bg-[#161412] p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#292522] bg-[#161412] p-6 shadow-2xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
