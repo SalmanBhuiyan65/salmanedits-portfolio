@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #0C0B0A;
+  --color-slate: #161412;
+  --color-slate-light: #1F1C19;
+  --color-umber: #292522;
+  --color-solar: #FF5E1A;
+  --color-amber: #FF9E44;
+  --color-ivory: #F5F2EB;
+  --color-stone: #9E9890;
+
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  background-color: #0C0B0A;
+  color: #F5F2EB;
+  font-family: var(--font-sans);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0B0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #292522;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF5E1A;
+}
+
+/* Smooth auto-scrolling marquee animation */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Subtle studio grid background */
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Liquid gradient drift animations */
+@keyframes liquid-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+}
+
+@keyframes liquid-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-7%, 5%, 0) scale(1.12);
+  }
+}
+
+@keyframes liquid-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -6%, 0) scale(1.06);
+  }
+}
+
+.animate-liquid-1 {
+  animation: liquid-drift-1 18s ease-in-out infinite;
+}
+
+.animate-liquid-2 {
+  animation: liquid-drift-2 22s ease-in-out infinite;
+}
+
+.animate-liquid-3 {
+  animation: liquid-drift-3 26s ease-in-out infinite;
+}
+
+/* Playfield-inspired translucent glass surface */
+.glass-surface {
+  background: rgba(22, 20, 18, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
