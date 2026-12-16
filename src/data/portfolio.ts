@@ -67,7 +67,7 @@ export const PORTFOLIO_CONFIG = {
       title: 'SalmanEdits — Portfolio Showreel',
       duration: 'SHOWREEL',
       embedUrl: 'https://www.youtube.com/embed/ztzwBmCBLtw?autoplay=1&rel=0',
-      posterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/hqdefault.jpg',
+      posterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
     },
   },
 
@@ -101,7 +101,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Kinetic Captions + SFX',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/n2SPrunLTnY?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/n2SPrunLTnY/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/n2SPrunLTnY/oar2.jpg',
       highlightTag: 'Motion + Sound Design',
       description:
         'Fast-paced vertical edit engineered with an immediate visual hook, crisp kinetic captions, and rhythmic sound design.',
@@ -116,7 +116,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Retention Cut',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/g6ClXRxATYM?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/g6ClXRxATYM/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/g6ClXRxATYM/oar2.jpg',
       highlightTag: 'Pattern Interrupts',
       description:
         'Tightly paced vertical cut with punch-ins, visual callouts, and beat-synced transitions to maximize completion rate.',
@@ -131,7 +131,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: '3D UI + Captions',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/ZPLXTLi-A3Y?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/ZPLXTLi-A3Y/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/ZPLXTLi-A3Y/oar2.jpg',
       highlightTag: 'Visual Storytelling',
       description:
         'Layered motion graphics and clean typography designed to keep viewers locked in from the first frame.',
@@ -146,7 +146,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Color + SFX',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/EJ_rNnwR9So?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/EJ_rNnwR9So/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/EJ_rNnwR9So/oar2.jpg',
       highlightTag: 'Audio-Visual Sync',
       description:
         'Clean color grade paired with tactile sound effects and zero dead air for maximum replay value.',
@@ -161,7 +161,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Fast Pacing',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/NQ0NnYB7g4o?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/NQ0NnYB7g4o/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/NQ0NnYB7g4o/oar2.jpg',
       highlightTag: 'Hook Architecture',
       description:
         'Built for mobile-first feeds with bold focal framing, animated captions, and smooth speed ramps.',
@@ -176,7 +176,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Motion Graphics',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/ayhgv70QVYE?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/ayhgv70QVYE/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/ayhgv70QVYE/oar2.jpg',
       highlightTag: 'Kinetic Type',
       description:
         'High-energy vertical edit combining smooth keyframed motion with crisp vocal clarity.',
@@ -191,7 +191,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Full Post-Prod',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/qF_O3LFnv0Y?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/qF_O3LFnv0Y/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/qF_O3LFnv0Y/oar2.jpg',
       highlightTag: 'Retention Focused',
       description:
         'End-to-end short-form polish with custom risers, clean B-roll inserts, and tight storytelling.',
@@ -208,7 +208,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'SaaS Motion',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/FtggVDETVIU?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/FtggVDETVIU/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/FtggVDETVIU/maxresdefault.jpg',
       highlightTag: 'SaaS UI & Motion',
       description:
         'Sleek SaaS-style visual storytelling with smooth UI motion graphics, clean pacing, and modern sound design.',
@@ -223,7 +223,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Beat Sync + VFX',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/9HySlGy4qhw?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/9HySlGy4qhw/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/9HySlGy4qhw/sddefault.jpg',
       highlightTag: 'Velocity & VFX',
       description:
         'Frame-accurate beat-synced montage featuring velocity curves, custom transitions, and cinematic color grading.',
@@ -238,7 +238,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Retention Pacing',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/iGmHjeIN8SA?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/iGmHjeIN8SA/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/iGmHjeIN8SA/maxresdefault.jpg',
       highlightTag: 'Talking-Head + B-Roll',
       description:
         'Engaging educational YouTube edit with structured chapters, clean callout graphics, and B-roll storytelling.',
@@ -253,7 +253,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Story Pacing',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/SI_U25R1M48?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/SI_U25R1M48/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/SI_U25R1M48/maxresdefault.jpg',
       highlightTag: 'Visual B-Roll',
       description:
         'Clean listicle pacing with crisp on-screen titles, smooth transitions, and balanced audio mixing.',
@@ -268,7 +268,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Vlog Storytelling',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/u3shSAN21po?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/u3shSAN21po/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/u3shSAN21po/maxresdefault.jpg',
       highlightTag: 'Narrative Flow',
       description:
         'Atmospheric vlog edit combining natural pacing, music swells, and cinematic color treatment.',
@@ -283,7 +283,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Cinematic Sound',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/OQpS6c2lV2U?autoplay=1&rel=0',
-      thumbnail: 'https://i.ytimg.com/vi/OQpS6c2lV2U/hqdefault.jpg',
+      thumbnail: 'https://i.ytimg.com/vi/OQpS6c2lV2U/maxresdefault.jpg',
       highlightTag: 'Film Score + Grade',
       description:
         'Dramatic cinematic fan concept driven by orchestral risers, deep soundscapes, and filmic color grading.',
@@ -308,8 +308,8 @@ export const PORTFOLIO_CONFIG = {
       'Custom 3D motion graphics & kinetic captions',
       'Broadcast-level voice isolation + SFX risers',
     ],
-    beforeImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/hqdefault.jpg',
-    afterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/hqdefault.jpg',
+    beforeImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
+    afterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
   },
 
   whyWorkWithMe: [
