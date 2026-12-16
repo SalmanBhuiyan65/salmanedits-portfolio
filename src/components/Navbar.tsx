@@ -9,7 +9,6 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
-  { label: 'Before / After', href: '#compare' },
   { label: 'Results', href: '#results' },
   { label: 'Pricing', href: '#pricing' },
 ];

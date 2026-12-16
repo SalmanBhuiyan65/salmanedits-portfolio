@@ -290,28 +290,6 @@ export const PORTFOLIO_CONFIG = {
     },
   ] as VideoWorkItem[],
 
-  beforeAfter: {
-    eyebrow: 'THE EDITING DIFFERENCE',
-    title: 'Raw Talking Head vs. Final Retention Edit',
-    subtitle: 'Drag the interactive slider to compare flat camera footage against a finished SalmanEdits cut.',
-    beforeLabel: 'RAW FOOTAGE (UNCUT)',
-    afterLabel: 'FINAL EDIT (RETENTION-TUNED)',
-    beforeSpecs: [
-      'Flat Log profile, no color grade',
-      'Dead air, filler words & pauses',
-      'Static framing with zero visual hooks',
-      'Raw room echo & unmixed audio',
-    ],
-    afterSpecs: [
-      'Cinematic Warm Charcoal & Solar grade',
-      'Tight pacing with pattern-interrupts every 2.5s',
-      'Custom 3D motion graphics & kinetic captions',
-      'Broadcast-level voice isolation + SFX risers',
-    ],
-    beforeImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
-    afterImage: 'https://i.ytimg.com/vi/ztzwBmCBLtw/maxresdefault.jpg',
-  },
-
   whyWorkWithMe: [
     {
       id: 'why-1',

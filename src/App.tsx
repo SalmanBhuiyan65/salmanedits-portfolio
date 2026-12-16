@@ -6,7 +6,6 @@ import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
 import { SaasBentoGrid } from './components/SaasBentoGrid';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
-import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { TestimonialsSlider } from './components/TestimonialsSlider';
 import { PricingAndProcess } from './components/PricingAndProcess';
 import { Footer } from './components/Footer';
@@ -78,7 +77,6 @@ export function App() {
               activeModalVideo={activeModalVideo}
               onSelectVideo={setActiveModalVideo}
             />
-            <BeforeAfterSlider />
             <TestimonialsSlider />
             <PricingAndProcess onSelectPlan={openBooking} />
           </main>
