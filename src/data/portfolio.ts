@@ -8,6 +8,7 @@ export interface VideoWorkItem {
   styleTag: string;
   duration: string;
   embedUrl: string;
+  previewVideo?: string;
   thumbnail: string;
   highlightTag: string;
   description: string;
@@ -111,6 +112,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Kinetic Captions + SFX',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/n2SPrunLTnY?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/sf-1.mp4',
       thumbnail: 'https://i.ytimg.com/vi/n2SPrunLTnY/oar2.jpg',
       highlightTag: 'Motion + Sound Design',
       description:
@@ -126,6 +128,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Retention Cut',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/g6ClXRxATYM?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/sf-2.mp4',
       thumbnail: 'https://i.ytimg.com/vi/g6ClXRxATYM/oar2.jpg',
       highlightTag: 'Pattern Interrupts',
       description:
@@ -141,6 +144,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: '3D UI + Captions',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/ZPLXTLi-A3Y?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/sf-3.mp4',
       thumbnail: 'https://i.ytimg.com/vi/ZPLXTLi-A3Y/oar2.jpg',
       highlightTag: 'Visual Storytelling',
       description:
@@ -156,6 +160,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Color + SFX',
       duration: 'SHORT',
       embedUrl: 'https://www.youtube.com/embed/EJ_rNnwR9So?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/sf-4.mp4',
       thumbnail: 'https://i.ytimg.com/vi/EJ_rNnwR9So/oar2.jpg',
       highlightTag: 'Audio-Visual Sync',
       description:
@@ -218,6 +223,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'SaaS Motion',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/FtggVDETVIU?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/lf-1.mp4',
       thumbnail: 'https://i.ytimg.com/vi/FtggVDETVIU/maxresdefault.jpg',
       highlightTag: 'SaaS UI & Motion',
       description:
@@ -233,6 +239,7 @@ export const PORTFOLIO_CONFIG = {
       styleTag: 'Beat Sync + VFX',
       duration: '16:9',
       embedUrl: 'https://www.youtube.com/embed/9HySlGy4qhw?autoplay=1&rel=0&vq=hd1080&modestbranding=1',
+      previewVideo: './previews/lf-2.mp4',
       thumbnail: 'https://i.ytimg.com/vi/9HySlGy4qhw/sddefault.jpg',
       highlightTag: 'Velocity & VFX',
       description:

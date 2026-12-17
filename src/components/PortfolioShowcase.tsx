@@ -1,3 +1,4 @@
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Sparkles, Film, X } from 'lucide-react';
 import { PORTFOLIO_CONFIG, type VideoWorkItem } from '../data/portfolio';
@@ -8,37 +9,72 @@ interface PortfolioShowcaseProps {
   onSelectVideo: (video: VideoWorkItem | null) => void;
 }
 
-export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: PortfolioShowcaseProps) {
-  const shortFormWorks = PORTFOLIO_CONFIG.works.filter((w) => w.category === 'short-form');
-  const longFormWorks = PORTFOLIO_CONFIG.works.filter((w) => w.category === 'long-form');
-  const isModalShort = activeModalVideo?.category === 'short-form';
+function VideoCard({
+  item,
+  onSelectVideo,
+}: {
+  item: VideoWorkItem;
+  onSelectVideo: (video: VideoWorkItem) => void;
+}) {
+  const isVertical = item.category === 'short-form';
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isHovering, setIsHovering] = useState(false);
 
-  const renderCard = (item: VideoWorkItem) => {
-    const isVertical = item.category === 'short-form';
-    return (
-      <article
-        key={item.id}
-        onClick={() => onSelectVideo(item)}
-        className="cursor-pointer"
+  const handleMouseEnter = () => {
+    if (!item.previewVideo) return;
+    setIsHovering(true);
+    videoRef.current?.play().catch(() => {});
+  };
+
+  const handleMouseLeave = () => {
+    if (!item.previewVideo) return;
+    setIsHovering(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  };
+
+  return (
+    <article
+      onClick={() => onSelectVideo(item)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="cursor-pointer"
+    >
+      <ReactiveCard
+        roundedClass="rounded-3xl"
+        className="h-full transition-transform duration-300 hover:-translate-y-1"
       >
-        <ReactiveCard
-          roundedClass="rounded-3xl"
-          className="h-full transition-transform duration-300 hover:-translate-y-1"
-        >
-          <div className="flex h-full flex-col overflow-hidden rounded-3xl">
-            {/* Thumbnail Container */}
-            <div
-              className={`relative overflow-hidden bg-[#0C0B0A] ${
-                isVertical ? 'aspect-[9/16]' : 'aspect-video'
-              }`}
-            >
-              <img
-                src={item.thumbnail}
-                alt={item.title}
-                loading="lazy"
-                className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+        <div className="flex h-full flex-col overflow-hidden rounded-3xl">
+          {/* Thumbnail Container */}
+          <div
+            className={`relative overflow-hidden bg-[#0C0B0A] ${
+              isVertical ? 'aspect-[9/16]' : 'aspect-video'
+            }`}
+          >
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              loading="lazy"
+              className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+            />
+
+            {item.previewVideo && (
+              <video
+                ref={videoRef}
+                src={item.previewVideo}
+                muted
+                loop
+                playsInline
+                preload="none"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                  isHovering ? 'opacity-100' : 'opacity-0'
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A] via-transparent to-[#0C0B0A]/35" />
+            )}
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A] via-transparent to-[#0C0B0A]/35" />
 
               {/* Top Badges */}
               <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
@@ -93,10 +129,15 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
               </div>
             </div>
           </div>
-        </ReactiveCard>
-      </article>
-    );
-  };
+      </ReactiveCard>
+    </article>
+  );
+}
+
+export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: PortfolioShowcaseProps) {
+  const shortFormWorks = PORTFOLIO_CONFIG.works.filter((w) => w.category === 'short-form');
+  const longFormWorks = PORTFOLIO_CONFIG.works.filter((w) => w.category === 'long-form');
+  const isModalShort = activeModalVideo?.category === 'short-form';
 
   return (
     <section id="work" className="py-20 sm:py-28">
@@ -127,7 +168,9 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {shortFormWorks.map(renderCard)}
+            {shortFormWorks.map((item) => (
+              <VideoCard key={item.id} item={item} onSelectVideo={onSelectVideo} />
+            ))}
           </div>
         </div>
 
@@ -143,7 +186,9 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {longFormWorks.map(renderCard)}
+            {longFormWorks.map((item) => (
+              <VideoCard key={item.id} item={item} onSelectVideo={onSelectVideo} />
+            ))}
           </div>
         </div>
       </div>
