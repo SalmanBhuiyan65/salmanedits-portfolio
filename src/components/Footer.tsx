@@ -31,6 +31,16 @@ export function Footer({ onOpenBooking }: FooterProps) {
         {/* Bold Conversion CTA Card (DesignMonks-style) */}
         <ReactiveCard roundedClass="rounded-3xl">
           <div className="rounded-3xl p-8 text-center sm:p-14">
+          <div className="mx-auto mb-5 flex flex-col items-center gap-3">
+            <img
+              src={PORTFOLIO_CONFIG.brand.avatar}
+              alt={PORTFOLIO_CONFIG.brand.fullName}
+              className="h-16 w-16 rounded-full object-cover ring-2 ring-[#FF5E1A]/70 shadow-[0_0_24px_rgba(255,94,26,0.3)]"
+            />
+            <p className="font-mono text-xs text-[#9E9890]">
+              Hey, I’m <span className="font-semibold text-[#F5F2EB]">{PORTFOLIO_CONFIG.brand.fullName}</span> — I personally handle your edits from raw clip to final export.
+            </p>
+          </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FF5E1A]/40 bg-[#FF5E1A]/10 px-4 py-1 font-mono text-xs text-[#FF9E44]">
             <span className="h-2 w-2 rounded-full bg-[#FF5E1A]" />
             {PORTFOLIO_CONFIG.brand.availability}

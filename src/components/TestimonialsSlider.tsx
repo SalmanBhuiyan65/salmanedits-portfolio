@@ -1,94 +1,165 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../data/portfolio';
+import { ExternalLink } from 'lucide-react';
+import { PORTFOLIO_CONFIG, type ClientTestimonial } from '../data/portfolio';
+import { ReactiveCard } from './ReactiveCard';
+
+const ITALIC_TITLES = ['The Quran: A Verse Translation', 'The Modern Muslim Man Method'];
+
+function renderWithItalics(text: string) {
+  const regex = new RegExp(`(${ITALIC_TITLES.join('|')})`, 'g');
+  const parts = text.split(regex);
+  return parts.map((part, idx) =>
+    ITALIC_TITLES.includes(part) ? (
+      <em key={idx} className="italic text-[#F5F2EB]/90">
+        {part}
+      </em>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+}
+
+function ClientAvatar({
+  src,
+  name,
+  initials,
+}: {
+  src: string;
+  name: string;
+  initials: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !src) {
+    return (
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FF5E1A]/40 bg-[#FF5E1A]/15 font-display text-sm font-extrabold text-[#FF9E44]">
+        {initials}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={name}
+      onError={() => setFailed(true)}
+      className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white/15"
+    />
+  );
+}
+
+function TestimonialCard({ item }: { item: ClientTestimonial }) {
+  return (
+    <ReactiveCard
+      roundedClass="rounded-3xl"
+      className="h-full transition-transform duration-300 hover:-translate-y-1"
+    >
+      <div
+        className={`flex h-full flex-col rounded-3xl p-6 sm:p-7 ${
+          item.isLead ? 'ring-1 ring-[#FF5E1A]/45' : ''
+        }`}
+      >
+        {/* 1. Metadata Tags */}
+        <div className="flex flex-wrap gap-2">
+          {item.tags.map((tag, idx) => (
+            <span
+              key={tag}
+              className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${
+                item.isLead && idx === 0
+                  ? 'bg-[#FF5E1A]/20 text-[#FF9E44] border border-[#FF5E1A]/40'
+                  : 'border border-white/10 bg-[#0C0B0A]/80 text-[#9E9890]'
+              }`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* 2. Bold Headline Pull-Quote */}
+        <h3 className="mt-5 font-display text-lg font-bold leading-snug text-[#F5F2EB] sm:text-xl">
+          “{item.pullQuote}”
+        </h3>
+
+        {/* 3. Body Quote */}
+        <p className="mt-4 text-sm leading-relaxed text-[#9E9890] sm:text-[15px]">
+          “{renderWithItalics(item.body)}”
+        </p>
+
+        {/* 4. Author Footer (Aligned to Bottom) */}
+        <div className="mt-auto pt-6">
+          <div className="border-t border-white/10 pt-5">
+            <div className="flex items-center gap-3.5">
+              <ClientAvatar src={item.avatar} name={item.name} initials={item.initials} />
+              <div className="min-w-0">
+                <p className="font-display text-base font-bold text-[#F5F2EB]">{item.name}</p>
+                <p className="text-xs leading-snug text-[#9E9890]">
+                  {renderWithItalics(item.role)}
+                </p>
+              </div>
+            </div>
+
+            {/* Clickable Social Links */}
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <a
+                href={item.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0C0B0A]/80 px-3 py-1.5 font-mono text-[11px] text-[#FF9E44] transition-colors hover:border-[#FF5E1A] hover:text-[#F5F2EB]"
+              >
+                <svg className="h-3.5 w-3.5 text-[#FF5E1A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>{item.handle}</span>
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              </a>
+
+              <a
+                href={item.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0C0B0A]/80 px-3 py-1.5 font-mono text-[11px] text-[#9E9890] transition-colors hover:border-[#FF5E1A] hover:text-[#F5F2EB]"
+              >
+                <svg className="h-3.5 w-3.5 text-[#FF5E1A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ReactiveCard>
+  );
+}
 
 export function TestimonialsSlider() {
-  const [index, setIndex] = useState(0);
-  const items = PORTFOLIO_CONFIG.whyWorkWithMe;
-  const current = items[index];
-
-  const prev = () => setIndex((i) => (i === 0 ? items.length - 1 : i - 1));
-  const next = () => setIndex((i) => (i === items.length - 1 ? 0 : i + 1));
+  const { clientResults } = PORTFOLIO_CONFIG;
 
   return (
     <section id="results" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
-              WHY SALMANEDITS
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
-              Why Creators Work With Me.
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={prev}
-              className="glass-surface flex h-11 w-11 items-center justify-center rounded-full text-[#F5F2EB] transition-colors hover:border-[#FF5E1A] hover:text-[#FF5E1A] cursor-pointer"
-              aria-label="Previous Highlight"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              onClick={next}
-              className="glass-surface flex h-11 w-11 items-center justify-center rounded-full text-[#F5F2EB] transition-colors hover:border-[#FF5E1A] hover:text-[#FF5E1A] cursor-pointer"
-              aria-label="Next Highlight"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Section Header */}
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
+            {clientResults.eyebrow}
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
+            {clientResults.heading}
+          </h2>
+          <p className="mt-4 text-sm font-medium leading-relaxed text-[#9E9890] sm:text-base">
+            {clientResults.credibilityStrip}
+          </p>
         </div>
 
-        <div className="glass-surface mt-10 overflow-hidden rounded-3xl p-8 sm:p-12">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.3 }}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 font-mono text-sm font-bold text-[#FF5E1A]">
-                  <Sparkles className="h-5 w-5" />
-                  <span>PILLAR {current.iconLabel}</span>
-                </div>
-                <span className="rounded-full border border-[#FF5E1A]/40 bg-[#FF5E1A]/15 px-4 py-1.5 font-mono text-xs font-semibold text-[#FF9E44]">
-                  {current.resultBadge}
-                </span>
-              </div>
-
-              <h3 className="mt-6 font-display text-2xl font-extrabold text-[#F5F2EB] sm:text-3xl">
-                {current.title}
-              </h3>
-
-              <p className="mt-4 text-base leading-relaxed text-[#9E9890] sm:text-xl">
-                {current.quote}
-              </p>
-
-              <div className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#FF9E44]">
-                  {current.subtitle}
-                </span>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Dots */}
-        <div className="mt-5 flex justify-center gap-2">
-          {items.map((item, i) => (
-            <button
-              key={item.id}
-              onClick={() => setIndex(i)}
-              aria-label={`View highlight ${i + 1}`}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                i === index ? 'w-8 bg-[#FF5E1A]' : 'w-2 bg-white/20 hover:bg-[#9E9890]'
-              }`}
-            />
+        {/* 3-Column Equal-Height Testimonial Grid */}
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+          {clientResults.testimonials.map((item) => (
+            <TestimonialCard key={item.id} item={item} />
           ))}
         </div>
       </div>

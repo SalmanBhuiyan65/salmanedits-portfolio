@@ -13,13 +13,19 @@ export interface VideoWorkItem {
   description: string;
 }
 
-export interface WhyWorkItem {
+export interface ClientTestimonial {
   id: string;
-  title: string;
-  subtitle: string;
-  quote: string;
-  resultBadge: string;
-  iconLabel: string;
+  isLead?: boolean;
+  tags: string[];
+  pullQuote: string;
+  body: string;
+  name: string;
+  role: string;
+  handle: string;
+  instagramUrl: string;
+  linkedinUrl: string;
+  avatar: string;
+  initials: string;
 }
 
 export interface PricingTier {
@@ -37,6 +43,9 @@ export interface PricingTier {
 export const PORTFOLIO_CONFIG = {
   brand: {
     name: 'SalmanEdits',
+    fullName: 'Salman Bhuiyan',
+    role: 'Founder & Lead Video Editor',
+    avatar: './images/salman.png',
     tagline: 'High-Retention Video Editing Studio',
     availability: '2 Retainer Spots Open',
     location: 'Remote • Worldwide',
@@ -290,35 +299,54 @@ export const PORTFOLIO_CONFIG = {
     },
   ] as VideoWorkItem[],
 
-  whyWorkWithMe: [
-    {
-      id: 'why-1',
-      title: 'Hook & Retention Architecture',
-      subtitle: 'Built for the first 3 seconds',
-      quote:
-        'Every edit starts by engineering the opening hook — cutting dead air, layering visual pattern-interrupts, and syncing SFX so viewers stay locked past the 30-second mark.',
-      resultBadge: 'Retention-First Pacing',
-      iconLabel: '01',
-    },
-    {
-      id: 'why-2',
-      title: '48-Hour Reliable Turnaround',
-      subtitle: 'Zero bottlenecks in your upload schedule',
-      quote:
-        'Send raw footage via Google Drive or Frame.io and get a polished, review-ready cut within 48 hours — keeping your weekly YouTube and daily Shorts pipeline consistent.',
-      resultBadge: '48h Delivery Standard',
-      iconLabel: '02',
-    },
-    {
-      id: 'why-3',
-      title: 'Full-Stack Post-Production',
-      subtitle: 'Motion, Color & Sound in one place',
-      quote:
-        'No need to hire separate motion designers or audio engineers. Every cut includes custom kinetic captions, 3D UI callouts, color grading, and broadcast-level audio mixing.',
-      resultBadge: 'End-to-End Studio',
-      iconLabel: '03',
-    },
-  ] as WhyWorkItem[],
+  clientResults: {
+    eyebrow: 'Client Results',
+    heading: 'Proven Long-Term Partnerships.',
+    credibilityStrip:
+      'Trusted by CEOs, Rutgers University faculty, and creators · 3+ year client retention · 30K → 300K+ organic growth',
+    testimonials: [
+      {
+        id: 'mounir-lazzouni',
+        isLead: true,
+        tags: ['30K → 300K IG Followers', '3-Year Partnership'],
+        pullQuote: 'Scaled our Instagram from 30K to 300K—without ever diluting the brand.',
+        body: 'Working with Salman over the last three years has been a major driver behind our growth. When we started, my Instagram was at 30K followers—together, we scaled it to 300K. He understands hooks, pacing, and how to turn raw ideas into high-retention Reels, letting me stay focused on running the business while our audience kept compounding.',
+        name: 'Mounir Lazzouni',
+        role: 'CEO, The Modern Muslim Man Method',
+        handle: '@themodernmuslimman',
+        instagramUrl: 'https://www.instagram.com/themodernmuslimman/',
+        linkedinUrl: 'https://www.linkedin.com/in/mounir-lazzouni-13b66b1bb/',
+        avatar: './images/clients/mounir.png',
+        initials: 'ML',
+      },
+      {
+        id: 'rafey-habib',
+        tags: ['Academic & Publishing', '3-Year Partnership'],
+        pullQuote: 'Modern short-form pacing without sacrificing depth, clarity, or dignity.',
+        body: 'Bringing The Quran: A Verse Translation to Instagram Reels demanded a rare level of care, and Salman delivered consistently over three years. Adapting literary and sacred work for a modern digital audience is never simple, yet his edits bring visual polish and rhythm while honoring every nuance of the original text. Thoughtful, meticulous, and dependable.',
+        name: 'Dr. Rafey Habib',
+        role: 'Professor, Rutgers University · Author, The Quran: A Verse Translation',
+        handle: '@thequranaversetranslation',
+        instagramUrl: 'https://www.instagram.com/thequranaversetranslation/',
+        linkedinUrl: 'https://www.linkedin.com/in/rafey-habib-5488598/',
+        avatar: './images/clients/rafey.jpg',
+        initials: 'RH',
+      },
+      {
+        id: 'hishaam-habib',
+        tags: ['Ongoing Client (3+ Years)', 'Food & Lifestyle'],
+        pullQuote: 'Zero micromanagement, sharp food visuals, and three years of consistency.',
+        body: 'As a business analyst, I pay close attention to execution and reliability—and Salman has been my go-to editor for over three years. For @habibieatshalal, food content lives and dies by pacing and visual appetite appeal. He consistently turns raw restaurant clips into scroll-stopping Reels on schedule, so I never have to chase deadlines or rework edits.',
+        name: 'Hishaam Habib',
+        role: 'Business Analyst & Food Content Creator',
+        handle: '@habibieatshalal',
+        instagramUrl: 'https://www.instagram.com/habibieatshalal/',
+        linkedinUrl: 'https://www.linkedin.com/in/hishaam-habib-a059a213/',
+        avatar: './images/clients/hishaam.png',
+        initials: 'HH',
+      },
+    ] as ClientTestimonial[],
+  },
 
   pricing: [
     {

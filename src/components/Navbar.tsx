@@ -35,12 +35,19 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             : 'border-[#292522]/60 bg-[#161412]/55 backdrop-blur-md'
         }`}
       >
-        {/* Brand Wordmark */}
+        {/* Brand Wordmark + Salman Avatar */}
         <a href="#top" className="flex items-center gap-2.5 group">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5E1A] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF5E1A]" />
-          </span>
+          <div className="relative">
+            <img
+              src={PORTFOLIO_CONFIG.brand.avatar}
+              alt={PORTFOLIO_CONFIG.brand.fullName}
+              className="h-8 w-8 rounded-full object-cover ring-1 ring-[#FF5E1A]/60"
+            />
+            <span className="absolute -right-0.5 -bottom-0.5 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5E1A] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF5E1A] ring-2 ring-[#161412]" />
+            </span>
+          </div>
           <span className="font-display text-lg font-bold tracking-tight text-[#F5F2EB] transition-colors group-hover:text-[#FF9E44]">
             {PORTFOLIO_CONFIG.brand.name}
           </span>

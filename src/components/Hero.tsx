@@ -96,6 +96,30 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           {hero.subheadline}
         </motion.p>
 
+        {/* Personal Brand Intro Chip (Salman Bhuiyan) */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.21 }}
+          className="mt-6 flex justify-center"
+        >
+          <div className="glass-surface inline-flex items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5">
+            <img
+              src={PORTFOLIO_CONFIG.brand.avatar}
+              alt={PORTFOLIO_CONFIG.brand.fullName}
+              className="h-9 w-9 rounded-full object-cover ring-2 ring-[#FF5E1A]/60"
+            />
+            <div className="text-left">
+              <p className="font-display text-xs font-bold text-[#F5F2EB] sm:text-sm">
+                {PORTFOLIO_CONFIG.brand.fullName}
+              </p>
+              <p className="font-mono text-[10px] text-[#FF9E44]">
+                {PORTFOLIO_CONFIG.brand.role}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Dual Conversion CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
