@@ -16,6 +16,7 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -31,11 +32,12 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setErrorMsg('');
 
     const web3Key = PORTFOLIO_CONFIG.brand.web3FormsKey;
     if (web3Key) {
       try {
-        await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -47,9 +49,17 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
             message,
           }),
         });
-        setSubmitted(true);
+        const data = await res.json();
+        if (res.ok && data.success) {
+          setSubmitted(true);
+          setName('');
+          setEmail('');
+          setMessage('');
+        } else {
+          setErrorMsg('Could not send via form — please use WhatsApp, Telegram, or Email above.');
+        }
       } catch {
-        setSubmitted(true);
+        setErrorMsg('Network error — please use WhatsApp, Telegram, or Email above.');
       } finally {
         setSending(false);
       }
@@ -75,6 +85,9 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Book a Call or Send Inquiry"
             initial={{ scale: 0.94, opacity: 0, y: 12 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 12 }}
@@ -213,6 +226,7 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
                         {tier.cadence})
                       </option>
                     ))}
+                    <option value="Single Paid Test Edit">Single Paid Test Edit (Risk-Free Trial)</option>
                     <option value="Custom Retainer">Custom Retainer / Agency</option>
                   </select>
                 </div>
@@ -230,6 +244,12 @@ export function BookingModal({ open, presetPlan, onClose }: BookingModalProps) {
                     className="w-full rounded-xl border border-[#292522] bg-[#0C0B0A] px-4 py-2.5 text-sm text-[#F5F2EB] placeholder-[#9E9890]/50 focus:border-[#FF5E1A] focus:outline-none"
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2 text-xs text-red-300">
+                    {errorMsg}
+                  </p>
+                )}
 
                 <button
                   type="submit"

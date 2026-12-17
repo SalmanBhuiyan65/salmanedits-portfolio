@@ -159,6 +159,9 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-4"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeModalVideo.title}
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}

@@ -55,7 +55,7 @@ export const PORTFOLIO_CONFIG = {
     telegramUrl: 'https://t.me/SalmanBhuiyan',
     calComUrl: 'https://cal.com/salman-dlhr1n/30min',
     /** Free Web3Forms access key (get one free at https://web3forms.com) - falls back to mailto if empty */
-    web3FormsKey: '',
+    web3FormsKey: 'b9e7d889-4832-4c87-a397-ca4abe5b434a',
     socials: {
       youtube: 'https://www.youtube.com/@UnknownGamer65',
       instagram: 'https://www.instagram.com/salmanbhuiyan9_9/',
@@ -414,6 +414,34 @@ export const PORTFOLIO_CONFIG = {
       step: '03',
       title: '48h Review & Ship',
       description: 'Review with timestamped comments, polish any tweaks fast, and publish ready-to-scale.',
+    },
+  ],
+
+  faqs: [
+    {
+      question: 'How do I send my raw footage?',
+      answer:
+        'Simply drop your raw clips into a shared Google Drive folder or Frame.io link along with a quick 60-second voice note or brief on the goal of the video.',
+    },
+    {
+      question: 'Can I start with a single paid test edit before committing to a retainer?',
+      answer:
+        'Yes! You can book a Single Paid Test Edit first to experience my hook architecture, pacing, motion graphics, and 48-hour turnaround risk-free before locking in a monthly retainer.',
+    },
+    {
+      question: 'How fast is the turnaround time?',
+      answer:
+        '48 hours on average for Short-Form Reels & Shorts, and 48–72 hours for Long-Form YouTube edits. Priority 24–48h delivery is included on the Full Creator Growth plan.',
+    },
+    {
+      question: 'How do revisions work?',
+      answer:
+        'Every video includes 2 free rounds of revisions via timestamped Frame.io or Google Drive comments (and unlimited priority revisions on Full Creator Growth).',
+    },
+    {
+      question: 'How do we communicate across timezones?',
+      answer:
+        'Everything runs async-first via WhatsApp, Telegram, or Slack so US, UK, and international clients never get stuck waiting on meetings.',
     },
   ],
 };

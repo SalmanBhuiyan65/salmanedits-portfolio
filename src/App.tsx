@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { GlowModeProvider } from './context/GlowModeContext';
 import { Navbar } from './components/Navbar';
@@ -8,6 +8,7 @@ import { SaasBentoGrid } from './components/SaasBentoGrid';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { TestimonialsSlider } from './components/TestimonialsSlider';
 import { PricingAndProcess } from './components/PricingAndProcess';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { PORTFOLIO_CONFIG, type VideoWorkItem } from './data/portfolio';
@@ -16,6 +17,7 @@ export function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [presetPlan, setPresetPlan] = useState<string | undefined>(undefined);
   const [activeModalVideo, setActiveModalVideo] = useState<VideoWorkItem | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth scrolling powered by Lenis (100% free & open-source)
   useEffect(() => {
@@ -24,6 +26,7 @@ export function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     function raf(time: number) {
@@ -35,8 +38,36 @@ export function App() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Modal UX Polish: Escape key closes active modal & locks background scroll
+  const isAnyModalOpen = bookingOpen || Boolean(activeModalVideo);
+  useEffect(() => {
+    if (!isAnyModalOpen) {
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    lenisRef.current?.stop();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setBookingOpen(false);
+        setActiveModalVideo(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+    };
+  }, [isAnyModalOpen]);
 
   const openBooking = (plan?: string) => {
     setPresetPlan(plan);
@@ -79,6 +110,7 @@ export function App() {
             />
             <TestimonialsSlider />
             <PricingAndProcess onSelectPlan={openBooking} />
+            <FaqSection />
           </main>
           <Footer onOpenBooking={openBooking} />
           <BookingModal

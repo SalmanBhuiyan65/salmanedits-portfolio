@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'Results', href: '#results' },
   { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export function Navbar({ onOpenBooking }: NavbarProps) {

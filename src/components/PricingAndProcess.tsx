@@ -99,6 +99,31 @@ export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
             </ReactiveCard>
           ))}
         </div>
+
+        {/* Paid Test Edit Callout */}
+        <div className="mt-8">
+          <ReactiveCard roundedClass="rounded-2xl">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:px-8">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#FF9E44]">
+                  RISK-FREE TRIAL
+                </p>
+                <p className="mt-1 text-sm text-[#F5F2EB] sm:text-base">
+                  Not ready for a monthly retainer? Start with a single{' '}
+                  <strong className="text-[#FF9E44]">Paid Test Edit</strong> to experience the
+                  quality and 48h turnaround first.
+                </p>
+              </div>
+              <button
+                onClick={() => onSelectPlan('Single Paid Test Edit')}
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#FF5E1A] bg-[#FF5E1A]/15 px-5 py-2.5 text-sm font-bold text-[#FF9E44] transition-all hover:bg-[#FF5E1A] hover:text-[#0C0B0A] cursor-pointer"
+              >
+                <span>Book a Paid Test Edit</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </ReactiveCard>
+        </div>
       </div>
     </section>
   );
