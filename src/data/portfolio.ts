@@ -331,7 +331,6 @@ export const PORTFOLIO_CONFIG = {
         instagramUrl: 'https://www.instagram.com/thequranaversetranslation/',
         linkedinUrl: 'https://www.linkedin.com/in/rafey-habib-5488598/',
         avatar: './images/clients/rafey.jpg',
-        avatarClassName: 'object-[58%_18%] scale-[1.65]',
         initials: 'RH',
       },
       {
