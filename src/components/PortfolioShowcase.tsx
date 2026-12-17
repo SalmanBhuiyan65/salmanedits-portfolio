@@ -87,7 +87,11 @@ function VideoCard({
               </div>
 
               {/* Play Overlay */}
-              <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
+                  item.previewVideo && isHovering ? 'pointer-events-none opacity-0' : 'opacity-100'
+                }`}
+              >
                 <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#FF9E44]/50 bg-[#0C0B0A]/75 text-[#FF5E1A] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#FF5E1A] group-hover:text-[#0C0B0A]">
                   <Play className="ml-0.5 h-6 w-6 fill-current" />
                 </div>
