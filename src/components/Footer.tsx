@@ -35,7 +35,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
             <img
               src={PORTFOLIO_CONFIG.brand.avatar}
               alt={PORTFOLIO_CONFIG.brand.fullName}
-              className="h-16 w-16 rounded-full object-cover ring-2 ring-[#FF5E1A]/70 shadow-[0_0_24px_rgba(255,94,26,0.3)]"
+              className="h-28 w-28 rounded-full object-cover ring-2 ring-[#FF5E1A]/75 shadow-[0_0_32px_rgba(255,94,26,0.35)] sm:h-32 sm:w-32"
             />
             <p className="font-mono text-xs text-[#9E9890]">
               Hey, I’m <span className="font-semibold text-[#F5F2EB]">{PORTFOLIO_CONFIG.brand.fullName}</span> — I personally handle your edits from raw clip to final export.

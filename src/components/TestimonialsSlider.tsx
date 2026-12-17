@@ -23,10 +23,12 @@ function ClientAvatar({
   src,
   name,
   initials,
+  avatarClassName = '',
 }: {
   src: string;
   name: string;
   initials: string;
+  avatarClassName?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -39,12 +41,35 @@ function ClientAvatar({
   }
 
   return (
-    <img
-      src={src}
-      alt={name}
-      onError={() => setFailed(true)}
-      className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white/15"
-    />
+    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-white/15">
+      <img
+        src={src}
+        alt={name}
+        onError={() => setFailed(true)}
+        className={`h-full w-full object-cover ${avatarClassName}`}
+      />
+    </div>
+  );
+}
+
+function VerifiedBadge() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4 shrink-0"
+      aria-label="Verified Client"
+      role="img"
+    >
+      <title>Verified Client</title>
+      <path
+        fill="#1877F2"
+        d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"
+      />
+      <path
+        fill="#FFFFFF"
+        d="M10.5 16.25a.75.75 0 0 1-.53-.22l-3-3a.75.75 0 1 1 1.06-1.06l2.47 2.47 5.47-5.47a.75.75 0 1 1 1.06 1.06l-6 6a.75.75 0 0 1-.53.22z"
+      />
+    </svg>
   );
 }
 
@@ -89,9 +114,17 @@ function TestimonialCard({ item }: { item: ClientTestimonial }) {
         <div className="mt-auto pt-6">
           <div className="border-t border-white/10 pt-5">
             <div className="flex items-center gap-3.5">
-              <ClientAvatar src={item.avatar} name={item.name} initials={item.initials} />
+              <ClientAvatar
+                src={item.avatar}
+                name={item.name}
+                initials={item.initials}
+                avatarClassName={item.avatarClassName}
+              />
               <div className="min-w-0">
-                <p className="font-display text-base font-bold text-[#F5F2EB]">{item.name}</p>
+                <div className="flex items-center gap-1.5">
+                  <p className="font-display text-base font-bold text-[#F5F2EB]">{item.name}</p>
+                  <VerifiedBadge />
+                </div>
                 <p className="text-xs leading-snug text-[#9E9890]">
                   {renderWithItalics(item.role)}
                 </p>
