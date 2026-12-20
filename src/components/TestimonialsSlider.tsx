@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { PORTFOLIO_CONFIG, type ClientTestimonial } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 const ITALIC_TITLES = ['The Quran: A Verse Translation', 'The Modern Muslim Man Method'];
 
@@ -177,6 +178,7 @@ export function TestimonialsSlider() {
     <section id="results" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
+        <ScrollReveal>
         <div className="max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             {clientResults.eyebrow}
@@ -188,11 +190,14 @@ export function TestimonialsSlider() {
             {clientResults.credibilityStrip}
           </p>
         </div>
+        </ScrollReveal>
 
         {/* 3-Column Equal-Height Testimonial Grid */}
         <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
-          {clientResults.testimonials.map((item) => (
-            <TestimonialCard key={item.id} item={item} />
+          {clientResults.testimonials.map((item, idx) => (
+            <ScrollReveal key={item.id} delay={idx * 0.1} className="h-full">
+              <TestimonialCard item={item} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

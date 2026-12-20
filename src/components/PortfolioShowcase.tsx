@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Sparkles, Film, X } from 'lucide-react';
 import { PORTFOLIO_CONFIG, type VideoWorkItem } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 interface PortfolioShowcaseProps {
   activeModalVideo: VideoWorkItem | null;
@@ -147,6 +148,7 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
     <section id="work" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
+        <ScrollReveal>
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             SELECTED EDITS
@@ -159,9 +161,11 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
             Click any card to watch.
           </p>
         </div>
+        </ScrollReveal>
 
         {/* 1. Short-Form Reels (9:16) — 4-Column Desktop Grid */}
         <div className="mt-12">
+          <ScrollReveal y={18}>
           <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
             <h3 className="font-display text-xl font-bold text-[#F5F2EB] sm:text-2xl">
               Short-Form Reels · 9:16
@@ -170,16 +174,20 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
               {String(shortFormWorks.length).padStart(2, '0')} EDITS
             </span>
           </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {shortFormWorks.map((item) => (
-              <VideoCard key={item.id} item={item} onSelectVideo={onSelectVideo} />
+            {shortFormWorks.map((item, idx) => (
+              <ScrollReveal key={item.id} delay={(idx % 4) * 0.07} className="h-full">
+                <VideoCard item={item} onSelectVideo={onSelectVideo} />
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* 2. Long-Form YouTube (16:9) — 3-Column Desktop Grid */}
         <div className="mt-16">
+          <ScrollReveal y={18}>
           <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
             <h3 className="font-display text-xl font-bold text-[#F5F2EB] sm:text-2xl">
               Long-Form YouTube · 16:9
@@ -188,10 +196,13 @@ export function PortfolioShowcase({ activeModalVideo, onSelectVideo }: Portfolio
               {String(longFormWorks.length).padStart(2, '0')} EDITS
             </span>
           </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {longFormWorks.map((item) => (
-              <VideoCard key={item.id} item={item} onSelectVideo={onSelectVideo} />
+            {longFormWorks.map((item, idx) => (
+              <ScrollReveal key={item.id} delay={(idx % 3) * 0.08} className="h-full">
+                <VideoCard item={item} onSelectVideo={onSelectVideo} />
+              </ScrollReveal>
             ))}
           </div>
         </div>

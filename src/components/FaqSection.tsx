@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -10,6 +11,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <ScrollReveal>
         <div className="text-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             QUICK ANSWERS
@@ -18,12 +20,14 @@ export function FaqSection() {
             Frequently Asked Questions.
           </h2>
         </div>
+        </ScrollReveal>
 
         <div className="mt-10 space-y-3">
           {PORTFOLIO_CONFIG.faqs.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <ReactiveCard key={item.question} roundedClass="rounded-2xl">
+              <ScrollReveal key={item.question} delay={idx * 0.06} y={18}>
+              <ReactiveCard roundedClass="rounded-2xl">
                 <div className="rounded-2xl">
                   <button
                     type="button"
@@ -60,6 +64,7 @@ export function FaqSection() {
                   </AnimatePresence>
                 </div>
               </ReactiveCard>
+              </ScrollReveal>
             );
           })}
         </div>

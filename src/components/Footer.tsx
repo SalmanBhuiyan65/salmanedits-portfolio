@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Copy, Check, MessageCircle, Send } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 interface FooterProps {
   onOpenBooking: (presetPlan?: string) => void;
@@ -29,6 +30,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Bold Conversion CTA Card (DesignMonks-style) */}
+        <ScrollReveal y={28}>
         <ReactiveCard roundedClass="rounded-3xl">
           <div className="rounded-3xl p-8 text-center sm:p-14">
           <div className="mx-auto mb-5 flex flex-col items-center gap-3">
@@ -102,6 +104,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
           </div>
           </div>
         </ReactiveCard>
+        </ScrollReveal>
 
         {/* Bottom Legal & Links */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#292522] pt-8 text-xs text-[#9E9890] sm:flex-row">

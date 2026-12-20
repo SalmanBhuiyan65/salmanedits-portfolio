@@ -1,10 +1,12 @@
 import { CheckCircle2, Zap, Layers, Bell } from 'lucide-react';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 export function SaasBentoGrid() {
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <ScrollReveal>
         <div className="mb-10 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             STUDIO SYSTEM
@@ -13,8 +15,10 @@ export function SaasBentoGrid() {
             Built Like a Post-Production Engine.
           </h2>
         </div>
+        </ScrollReveal>
 
         {/* Playfield-inspired Unified 2x2 Hairline Bento Container */}
+        <ScrollReveal delay={0.1}>
         <ReactiveCard roundedClass="rounded-3xl">
           <div className="grid overflow-hidden rounded-3xl md:grid-cols-2">
           {/* Cell 1: Hook Engineering */}
@@ -144,6 +148,7 @@ export function SaasBentoGrid() {
           </div>
           </div>
         </ReactiveCard>
+        </ScrollReveal>
       </div>
     </section>
   );

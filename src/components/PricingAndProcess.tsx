@@ -1,6 +1,7 @@
 import { Check, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
+import { ScrollReveal } from './ScrollReveal';
 
 interface PricingAndProcessProps {
   onSelectPlan: (planName: string) => void;
@@ -12,28 +13,32 @@ export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* 3-Step Process Strip */}
         <div className="mb-20">
+          <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             SIMPLE WORKFLOW
           </p>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F5F2EB] sm:text-5xl">
             From Raw Clip to Viral Cut in 48h.
           </h2>
+          </ScrollReveal>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {PORTFOLIO_CONFIG.process.map((item) => (
+            {PORTFOLIO_CONFIG.process.map((item, idx) => (
+              <ScrollReveal key={item.step} delay={idx * 0.08} className="h-full">
               <div
-                key={item.step}
-                className="rounded-3xl border border-[#292522] bg-[#0C0B0A] p-7 transition-colors hover:border-[#FF5E1A]/40"
+                className="h-full rounded-3xl border border-[#292522] bg-[#0C0B0A] p-7 transition-colors hover:border-[#FF5E1A]/40"
               >
                 <span className="font-mono text-sm font-bold text-[#FF5E1A]">STEP {item.step}</span>
                 <h3 className="mt-3 font-display text-xl font-bold text-[#F5F2EB]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#9E9890]">{item.description}</p>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Retainer Pricing Tiers */}
+        <ScrollReveal>
         <div className="text-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5E1A]">
             TRANSPARENT RETAINERS
@@ -45,13 +50,14 @@ export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
             No hidden fees or long-term lock-ins. Pause or scale your monthly editing volume anytime.
           </p>
         </div>
+        </ScrollReveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {PORTFOLIO_CONFIG.pricing.map((tier) => (
+          {PORTFOLIO_CONFIG.pricing.map((tier, idx) => (
+            <ScrollReveal key={tier.id} delay={idx * 0.1} className="h-full">
             <ReactiveCard
-              key={tier.id}
               roundedClass="rounded-3xl"
-              className="transition-transform duration-300 hover:-translate-y-1"
+              className="h-full transition-transform duration-300 hover:-translate-y-1"
             >
               <div
                 className={`relative flex h-full flex-col justify-between rounded-3xl p-8 ${
@@ -97,10 +103,12 @@ export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
               </button>
               </div>
             </ReactiveCard>
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Paid Test Edit Callout */}
+        <ScrollReveal delay={0.12}>
         <div className="mt-8">
           <ReactiveCard roundedClass="rounded-2xl">
             <div className="flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:px-8">
@@ -124,6 +132,7 @@ export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
             </div>
           </ReactiveCard>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
