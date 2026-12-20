@@ -22,7 +22,9 @@ export function App() {
   // Smooth scrolling powered by Lenis (100% free & open-source)
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 0.85,
+      duration: 1.75,
+      wheelMultiplier: 0.7,
+      touchMultiplier: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
