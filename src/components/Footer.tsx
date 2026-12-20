@@ -18,7 +18,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0C0B0A]/60 pt-20 pb-12 backdrop-blur-md">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0C0B0A]/60 pt-20 pb-12">
       {/* Bottom ambient glow */}
       <div
         aria-hidden

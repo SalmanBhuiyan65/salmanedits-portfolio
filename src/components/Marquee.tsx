@@ -7,7 +7,7 @@ export function Marquee() {
   const loopItems = [...items, ...items];
 
   return (
-    <section className="border-y border-white/10 bg-[#161412]/35 py-8 backdrop-blur-md overflow-hidden">
+    <section className="border-y border-white/10 bg-[#161412]/35 py-8 overflow-hidden">
       <ScrollReveal y={18}>
       <div className="mx-auto mb-5 max-w-6xl px-4 text-center sm:px-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9E9890]">

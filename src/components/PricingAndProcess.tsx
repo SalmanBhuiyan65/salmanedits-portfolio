@@ -9,7 +9,7 @@ interface PricingAndProcessProps {
 
 export function PricingAndProcess({ onSelectPlan }: PricingAndProcessProps) {
   return (
-    <section id="pricing" className="border-t border-white/10 bg-[#161412]/25 py-20 backdrop-blur-sm sm:py-28">
+    <section id="pricing" className="border-t border-white/10 bg-[#161412]/30 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* 3-Step Process Strip */}
         <div className="mb-20">

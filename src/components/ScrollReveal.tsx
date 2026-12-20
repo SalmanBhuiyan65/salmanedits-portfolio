@@ -11,15 +11,16 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   delay = 0,
-  y = 26,
+  y = 18,
   className = '',
 }: ScrollRevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transform: 'translateZ(0)' }}
       className={className}
     >
       {children}

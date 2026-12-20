@@ -46,20 +46,12 @@ export function ReactiveCard({
           mode === 'always-on'
             ? 'linear-gradient(135deg, rgba(255,94,26,0.35), rgba(225,29,72,0.22), rgba(79,70,229,0.28))'
             : 'rgba(255,255,255,0.1)',
+        boxShadow:
+          mode === 'always-on'
+            ? '0 0 24px -4px rgba(255, 94, 26, 0.25), 0 0 36px -8px rgba(225, 29, 72, 0.16), 0 0 44px -12px rgba(79, 70, 229, 0.18)'
+            : undefined,
       }}
     >
-      {/* Always-on subtle outer halo for Option 2 */}
-      {mode === 'always-on' && (
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute -inset-1 -z-10 ${roundedClass} opacity-45 blur-md transition-opacity duration-300 group-hover:opacity-90`}
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(255,94,26,0.45), rgba(255,158,68,0.25), rgba(225,29,72,0.35), rgba(79,70,229,0.35))',
-          }}
-        />
-      )}
-
       {/* Cursor-tracking liquid border glow (Option 1 & Option 2) */}
       <div
         aria-hidden

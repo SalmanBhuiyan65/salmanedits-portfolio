@@ -22,8 +22,8 @@ export function App() {
   // Smooth scrolling powered by Lenis (100% free & open-source)
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
+      wheelMultiplier: 1,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
