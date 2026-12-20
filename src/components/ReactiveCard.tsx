@@ -44,11 +44,11 @@ export function ReactiveCard({
       style={{
         background:
           mode === 'always-on'
-            ? 'linear-gradient(135deg, rgba(255,94,26,0.35), rgba(225,29,72,0.22), rgba(79,70,229,0.28))'
+            ? 'linear-gradient(135deg, rgba(255,94,26,0.45), rgba(225,29,72,0.3), rgba(79,70,229,0.35))'
             : 'rgba(255,255,255,0.1)',
         boxShadow:
           mode === 'always-on'
-            ? '0 0 24px -4px rgba(255, 94, 26, 0.25), 0 0 36px -8px rgba(225, 29, 72, 0.16), 0 0 44px -12px rgba(79, 70, 229, 0.18)'
+            ? '0 0 22px -4px rgba(255,94,26,0.32), 0 0 34px -8px rgba(225,29,72,0.22), 0 0 28px -10px rgba(79,70,229,0.22)'
             : undefined,
       }}
     >

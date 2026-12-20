@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Play, ArrowUpRight, Sparkles } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { ReactiveCard } from './ReactiveCard';
@@ -68,38 +68,22 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           transition={{ duration: 0.55, delay: 0.14 }}
           className="mt-5 flex flex-col items-center justify-center gap-1.5 text-center text-sm font-medium text-[#9E9890] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-lg"
         >
-          <LayoutGroup>
-            <motion.span
-              layout
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-            >
-              Engineered for
-            </motion.span>
-            <motion.span
-              layout
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-              className="relative inline-flex h-8 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#161412]/80 px-4 whitespace-nowrap backdrop-blur-md"
-            >
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={hero.cyclingTargets[targetIdx]}
-                  initial={{ y: 18, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -18, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block font-semibold text-[#FF9E44]"
-                >
-                  {hero.cyclingTargets[targetIdx]}
-                </motion.span>
-              </AnimatePresence>
-            </motion.span>
-            <motion.span
-              layout
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-            >
-              that refuse to get skipped.
-            </motion.span>
-          </LayoutGroup>
+          <span>Engineered for</span>
+          <span className="relative inline-flex h-8 min-w-[230px] items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#161412]/80 px-4 whitespace-nowrap backdrop-blur-md sm:min-w-[260px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={hero.cyclingTargets[targetIdx]}
+                initial={{ y: 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -18, opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block font-semibold text-[#FF9E44]"
+              >
+                {hero.cyclingTargets[targetIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          <span>that refuse to get skipped.</span>
         </motion.div>
 
         {/* Subheadline */}
