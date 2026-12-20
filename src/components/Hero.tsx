@@ -29,7 +29,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
   }, [hero.cyclingTargets.length]);
 
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section id="top" className="relative overflow-hidden pt-24 pb-12 sm:pt-40 sm:pb-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Eyebrow Pill */}
         <motion.div
@@ -38,9 +38,9 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           transition={{ duration: 0.5 }}
           className="mb-6 flex justify-center"
         >
-          <div className="glass-surface inline-flex items-center gap-2 rounded-full px-4 py-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#FF5E1A]" />
-            <span className="font-mono text-xs font-medium tracking-widest text-[#F5F2EB]">
+          <div className="glass-surface inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-center sm:px-4">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FF5E1A]" />
+            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-[#F5F2EB] sm:text-xs sm:tracking-widest">
               {hero.eyebrow}
             </span>
           </div>
@@ -51,7 +51,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08 }}
-          className="mx-auto max-w-4xl text-center font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-[#F5F2EB] sm:text-6xl lg:text-7xl"
+          className="mx-auto max-w-4xl text-center font-display text-[32px] font-extrabold leading-[1.1] tracking-tight text-balance text-[#F5F2EB] sm:text-6xl sm:leading-[1.04] lg:text-7xl"
         >
           {hero.headlineLine1}{' '}
           <span className="relative inline-block bg-gradient-to-r from-[#FF5E1A] via-[#FF9E44] to-[#FF5E1A] bg-clip-text text-transparent">
@@ -66,7 +66,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.14 }}
-          className="mt-5 flex flex-wrap items-center justify-center gap-2 text-base font-medium text-[#9E9890] sm:text-lg"
+          className="mt-5 flex flex-col items-center justify-center gap-1.5 text-center text-sm font-medium text-[#9E9890] sm:flex-row sm:flex-wrap sm:gap-2 sm:text-lg"
         >
           <LayoutGroup>
             <motion.span
@@ -141,7 +141,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.24 }}
-          className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4"
         >
           <button
             onClick={() => onOpenBooking()}
@@ -198,7 +198,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
           >
             {/* macOS Window Top Chrome */}
             <div className="flex items-center justify-between border-b border-white/10 bg-[#0C0B0A]/75 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-[#FF5F56]" />
                 <span className="h-3 w-3 rounded-full bg-[#FFBD2E]" />
                 <span className="h-3 w-3 rounded-full bg-[#27C93F]" />
@@ -206,7 +206,7 @@ export function Hero({ onOpenBooking, onPlayShowreel }: HeroProps) {
               <span className="truncate px-2 font-mono text-[11px] text-[#9E9890] sm:text-xs">
                 SalmanEdits — Showreel_2026.prproj
               </span>
-              <span className="rounded-full border border-white/10 bg-[#161412] px-2.5 py-0.5 font-mono text-[10px] text-[#FF9E44]">
+              <span className="shrink-0 rounded-full border border-white/10 bg-[#161412] px-2.5 py-0.5 font-mono text-[10px] text-[#FF9E44]">
                 4K 60FPS
               </span>
             </div>

@@ -30,7 +30,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-6 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 sm:px-6 sm:py-2.5 ${
           scrolled
             ? 'border-[#292522] bg-[#161412]/85 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl'
             : 'border-[#292522]/60 bg-[#161412]/55 backdrop-blur-md'
@@ -49,7 +49,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF5E1A] ring-2 ring-[#161412]" />
             </span>
           </div>
-          <span className="font-display text-lg font-bold tracking-tight text-[#F5F2EB] transition-colors group-hover:text-[#FF9E44]">
+          <span className="font-display text-base font-bold tracking-tight text-[#F5F2EB] transition-colors group-hover:text-[#FF9E44] sm:text-lg">
             {PORTFOLIO_CONFIG.brand.name}
           </span>
           <span className="hidden rounded-full border border-[#292522] bg-[#0C0B0A]/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#9E9890] lg:inline-block">
@@ -71,10 +71,10 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         </div>
 
         {/* CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => onOpenBooking()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5E1A] px-4 py-2 text-sm font-semibold text-[#0C0B0A] shadow-[0_0_24px_rgba(255,94,26,0.35)] transition-all hover:scale-[1.03] hover:bg-[#FF9E44] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5E1A] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#0C0B0A] shadow-[0_0_24px_rgba(255,94,26,0.35)] transition-all hover:scale-[1.03] hover:bg-[#FF9E44] active:scale-[0.98] sm:px-4 sm:py-2 sm:text-sm cursor-pointer"
           >
             <span>Book a Call</span>
             <ArrowUpRight className="h-4 w-4" />
